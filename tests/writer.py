@@ -32,4 +32,10 @@ except lyrics.LyricsError as error: check("API key" in str(error), f"a wrong key
 code, local.KEY = 200, ""
 seen.clear(); lyrics.write("jazz", "fruit", "en")
 check(seen.pop()[:2] == ("/api/chat", None), "without a key, Ollama writes")
+import os, tempfile, run
+with tempfile.TemporaryDirectory() as folder:
+    (Path(folder) / "x").write_text('# note\nA_TEST="one=1"\nB_TEST=file\n', "utf-8-sig")
+    os.environ["B_TEST"] = ""
+    run.settings(Path(folder) / "x"); run.settings(Path(folder) / "none")
+check(os.environ.get("A_TEST") == "one=1" and os.environ["B_TEST"] == "", "settings come from the file, unless they were set outside it")
 sys.exit(bad)

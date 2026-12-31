@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 OUT=${1:-/tmp/infinite-radio-test}; SONG=$2; PY="${ACE_STEP:-$PWD/../ACE-Step-1.5}/.venv/bin/python"
 export RADIO_BORROW=${RADIO_BORROW:-} CHROME=${CHROME:-$(ls -d ~/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell | tail -1)} PLAYWRIGHT_FROM=${PLAYWRIGHT_FROM:-$PWD}
 mkdir -p "$OUT"
+export OPENROUTER_API_KEY=       # Tests never spend anything
 with() { local port=$1 d; shift; d=$(mktemp -d); RADIO_DATA=$d RADIO_PORT=$port ./start >"$OUT/server-$port.log" 2>&1 & local s=$!; sleep 3; "$@"; local r=$?; kill $s; wait $s 2>/dev/null; rm -rf "$d"; return $r; }
 check() { "$@" >"$OUT/$name.txt" 2>&1; echo $? >"$OUT/$name.code"; }
 rm -f "$OUT"/*.code

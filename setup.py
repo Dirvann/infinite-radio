@@ -46,11 +46,15 @@ if not (ACE / "pyproject.toml").exists():
     step("Choosing the version the radio was tested with", "git", "-c", "advice.detachedHead=false", "checkout", TESTED, folder=ACE)
 step("Installing its packages (several GB the first time)", "uv", "sync", "--inexact", folder=ACE)
 step("Getting the music models (10 GB the first time)", "uv", "run", "--no-sync", "acestep-download", folder=ACE)
+mine = Path(__file__).resolve().parent / ".env"
+if not mine.exists():
+    shutil.copyfile(mine.with_name("env.example"), mine)
+    mine.chmod(0o600)       # Only you can read it: it may hold a key
 start = "start.cmd" if SYSTEM == "windows" else "./start"
 print(f"""
 Ready. Start the radio with:  {start}
 Then open http://127.0.0.1:10201
 
 For invented lyrics, choose one (see README.md):
-  OpenRouter: set OPENROUTER_API_KEY before you start
+  OpenRouter: put your key in the file .env, after OPENROUTER_API_KEY=
   Ollama:     ollama pull gemma4:e4b""")

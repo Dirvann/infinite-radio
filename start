@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs the radio. RADIO_HOST and RADIO_PORT choose the address, ACE_STEP the folder of ACE-Step 1.5 (normally next to this one).
+# Runs the radio. Its settings are in .env. ACE_STEP is the folder of ACE-Step 1.5 (normally next to this one).
 cd "$(dirname "$(readlink -f "$0")")"
 export ACE_STEP="${ACE_STEP:-$(dirname "$PWD")/ACE-Step-1.5}" UVX="${UVX:-$(command -v uvx || echo "$HOME/.local/bin/uvx")}"
 [ -x "$ACE_STEP/.venv/bin/python" ] || { echo "ACE-Step 1.5 isn't ready in $ACE_STEP. Run ./setup first, or set ACE_STEP to its folder." >&2; exit 1; }
-exec "$ACE_STEP/.venv/bin/python" -m uvicorn server:app --host "${RADIO_HOST:-127.0.0.1}" --port "${RADIO_PORT:-10201}" --no-access-log
+exec "$ACE_STEP/.venv/bin/python" run.py

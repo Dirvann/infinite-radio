@@ -5,8 +5,7 @@ After=network-online.target
 StartLimitIntervalSec=0
 
 [Service]
-Environment=RADIO_HOST=127.0.0.1 RADIO_PORT=10201 PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-EnvironmentFile=-%h/.config/infinite-radio.env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=%h/infinite-radio/start
 Restart=always
 RestartSec=5
