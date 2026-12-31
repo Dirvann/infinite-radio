@@ -1,0 +1,6 @@
+#!/bin/sh
+# Installs what the radio needs on Linux and macOS. ./setup --check only looks.
+cd "$(dirname "$0")" || exit 1
+PATH="$PATH:$HOME/.local/bin"
+command -v uv >/dev/null || { echo "First install uv, then open a new terminal and run ./setup again:"; echo "  curl -LsSf https://astral.sh/uv/install.sh | sh"; exit 1; }
+exec uv run --no-project --python 3.12 setup.py "$@"

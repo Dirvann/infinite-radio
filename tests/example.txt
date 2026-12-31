@@ -1,0 +1,21 @@
+Instrumental only, no vocals. Neo-soul and contemporary R&B backing track in G minor, 80 BPM, 4/4, intimate late-night mood.
+
+Rhythm: laid-back, head-nodding pocket with swung 16th notes. Soft, round kick on beat 1, the "and" of 2 and the "and" of 3. Crisp rimshot on 2 and 4, dragging slightly behind the beat. Loose swung hi-hats with uneven accents, quiet ghost notes on the snare, and an open hat leading into every fourth bar. Human, unquantized feel.
+
+Harmony: four-chord loop, one chord per bar: Gm9, Cm9, Ab13, D7#9b13.
+
+Rhodes: warm, lush jazzy voicings. Chord lands on beat 1, with a short syncopated stab on the "and" of 2, then space.
+Bass: deep, round sub bass locked to the kick, with short slides into chord changes and rests between notes.
+Guitar: clean tone with light chorus, muted offbeat chops and soft melodic fills at the end of every second bar.
+
+Mix: spacious, smooth, warm analog, subtle vinyl texture. Sparse sections build into a fuller groove.
+
+Rhythm grid, for a drum machine or DAW
+
+Count  1 e & a 2 e & a 3 e & a 4 e & a
+Hat    x - x x x - x - x - x x x - x -
+Rim    - - - - X - - - - - - - X - - -
+Ghost  - - - - - - - g - g - - - - - g
+Kick   X - - - - - X - - - X - - - - -
+Rhodes X - - - - - x - - - - - - - - -
+Bass   X - - - - - X - - - X - - - - x

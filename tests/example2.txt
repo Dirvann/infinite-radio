@@ -1,0 +1,29 @@
+drum and bass, 174 BPM, fast breakbeat drums, simple two-step beat, kick snare, pause, kick snare, loud cracking snare, rolling sub bass, jungle breaks, instrumental
+
+Put this in the exclude box, not in the main prompt:
+
+house, deep house, techno, garage, four-on-the-floor, claps, vocals
+
+Instrumental liquid drum and bass, G minor, 174 BPM, 4/4, no vocals.
+
+Beat: classic two-step pattern. Punchy, short kick on beat 1 and on the "and" of 3. Loud, crisp snare on beats 2 and 4, always steady. The gap between the first snare and the second kick creates the rolling, forward-leaning feel.
+
+Breakbeat: chopped, funky live-drum break layered quietly underneath, adding shuffle and texture. Soft ghost snares just before and after beat 3 and right before the bar repeats.
+
+Hats: tight closed hats on steady 8th notes, accented on the offbeats, light 16th-note shaker, ride cymbal joining in the second half of each drop.
+
+Variation: small change every 4 bars, drum fill every 8 bars, kick drops out for one beat before each new section, crash on the first beat of each drop.
+
+Bass: deep, smooth mono sub following the kick, long notes with short syncopated pickups, ducking slightly under each kick.
+
+Harmony: Gm9, Cm9, Ab13, D7#9b13, two bars each, warm Rhodes and airy pads moving slowly over the fast drums.
+
+Structure: atmospheric intro, snare-roll build, full drop, drumless breakdown, short build, bigger second drop, stripped drum outro.
+
+Mix: snare and sub upfront, clean, punchy, wide pads, soulful late-night mood.
+
+The beat you should hear:
+
+Count   1 & 2 & 3 & 4 &
+Kick    X - - - - X - -
+Snare   - - X - - - X -

@@ -1,0 +1,16 @@
+# Keeps the radio running: copy to ~/.config/systemd/user/, then: systemctl --user enable --now infinite-radio
+[Unit]
+Description=Infinite radio
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Environment=RADIO_HOST=127.0.0.1 RADIO_PORT=10201 PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/infinite-radio.env
+ExecStart=%h/infinite-radio/start
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

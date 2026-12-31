@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infinite radio</title>
+<meta name="theme-color" content="#ffa666">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <h1>Infinite radio</h1>
+    <p id="status" role="status"></p>
+    <button type="button" class="soft" id="opensaved" popovertarget="saved">Saved</button>
+  </header>
+  <section id="deck" aria-label="Player">
+    <canvas id="tape" aria-hidden="true" title="Drag it, or click to go there"></canvas>
+    <div id="hint" aria-hidden="true" hidden></div>
+    <div id="needle" aria-hidden="true"></div>
+    <div id="transport">
+      <button id="play" type="button" aria-label="Play" data-state="off">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path class="go" d="M17 10.5v27a2 2 0 0 0 3 1.7l22-13.5a2 2 0 0 0 0-3.4L20 8.8a2 2 0 0 0-3 1.7z"/><path class="stop" d="M13 9h7v30h-7zM28 9h7v30h-7z"/></svg>
+      </button>
+      <p id="says"></p>
+      <div id="side">
+        <button id="skip" class="soft" type="button" hidden>Skip ahead</button>
+        <button id="keepnow" class="soft" type="button" aria-pressed="false" hidden>Keep this part</button>
+        <label id="volume">Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+      </div>
+    </div>
+  </section>
+</div>
+<aside id="saved" popover aria-label="Saved settings">
+  <div class="row"><h2>Saved</h2><button type="button" class="soft" popovertarget="saved" popovertargetaction="hide">Close</button></div>
+  <button type="button" id="save">Save what plays now</button>
+  <form id="saveform" class="inline" hidden><input id="savename" maxlength="60" autocomplete="off" aria-label="Name"><button type="submit">Save</button><button type="button" class="soft" id="savecancel">Cancel</button></form>
+  <p id="nosaved" class="help">Save settings you like, or press Like on a part you heard, to get that music back with one tap.</p>
+  <div id="favorites"></div>
+</aside>
+<p id="notice" role="alert" hidden></p>
+<main>
+  <section id="steer">
+    <h2>Where should it go next?</h2>
+    <div id="ways" role="tablist" aria-label="Steer with">
+      <button role="tab" type="button" id="tab-text" aria-controls="textform">Style</button>
+      <button role="tab" type="button" id="tab-chord" aria-controls="chordform">Chords</button>
+      <button role="tab" type="button" id="tab-words" aria-controls="wordform">Lyrics</button>
+      <button role="tab" type="button" id="tab-song" aria-controls="songform">A song</button>
+    </div>
+    <form id="textform" role="tabpanel" aria-labelledby="tab-text">
+      <div class="box">
+        <textarea id="text" rows="3" maxlength="6000" spellcheck="false" aria-label="Describe the music" aria-describedby="texthelp"></textarea>
+        <button type="submit">Change the music</button>
+      </div>
+      <p class="help" id="texthelp">Type a few words or paste a whole brief: instruments, tempo, key, chords, even a beat grid. It plays the grid and the chords as written. Tempo works in words too: “slow”, “a bit faster” or “120 bpm”.</p>
+      <div id="ideas" aria-label="Ideas"></div>
+    </form>
+    <form id="chordform" role="tabpanel" aria-labelledby="tab-chord" hidden>
+      <div class="box">
+        <div id="loop" aria-label="Your loop, one box is one bar"></div>
+        <p id="loopempty">Tap a chord below to hear it, and + to add it. Each one lasts a bar.</p>
+        <div id="edit" hidden><span>Press ⇄ on a chord to swap this one, or</span> <button type="button" class="soft" id="earlier">Move earlier</button> <button type="button" class="soft" id="later">Move later</button> <button type="button" class="soft" id="dropbar">Remove</button> <button type="button" id="done">Done</button></div>
+        <div class="row"><span><button type="button" class="soft" id="hear">Listen</button> <button type="button" class="soft" id="clear">Clear</button></span><button type="submit">Follow the chords</button></div>
+      </div>
+      <p class="wrong" id="chordwrong" role="alert"></p>
+      <div id="picker">
+        <div class="pickrow"><label>Key <select id="pickkey"></select></label> <select id="pickmode" aria-label="Major or minor"><option value="major">major, brighter</option><option value="minor">minor, darker</option></select>
+          <button type="button" class="soft" id="moveloop" hidden></button>
+          <span id="colour" role="group" aria-label="How rich the chords are"><button type="button" value="0">Simple</button><button type="button" value="1">Jazzy</button><button type="button" value="2">Rich</button></span></div>
+        <div class="groups">
+          <div><h4>Feels at home</h4><div id="p-rest"></div></div>
+          <div><h4>Moves away</h4><div id="p-move"></div></div>
+          <div><h4>Pulls back home</h4><div id="p-pull"></div></div>
+        </div>
+        <p class="help"><i class="dot"></i> goes well after your last chord</p>
+        <h4>Special chords, from outside the key</h4>
+        <div id="p-special"></div>
+        <h4>Ready-made loops</h4>
+        <div id="ready"></div>
+        <label id="typeit">Or type them, with | between bars <input id="chords" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Em | Cmaj7 | Gadd9 | Dsus4 D"></label>
+      </div>
+    </form>
+    <form id="wordform" role="tabpanel" aria-labelledby="tab-words" hidden>
+      <div class="box">
+        <textarea id="about" rows="2" maxlength="3000" aria-label="What to sing about, or your own lyrics" placeholder="What should it sing about? Leave it empty for a surprise"></textarea>
+        <div class="row"><span><select id="language" aria-label="Language"></select><select id="voice" aria-label="Voice"><option value="">Any voice, or the song's</option><option value="female">Female voice</option><option value="male">Male voice</option><option value="duet">Duet</option><option value="choir">Choir</option><option value="rap">Rap</option></select></span><button type="submit">Sing it</button></div>
+      </div>
+      <p class="wrong" id="wordwrong" role="alert"></p>
+      <p class="help">It invents a song about this, then another one, for as long as you listen. Paste three lines or more to have your own lyrics sung.</p>
+    </form>
+    <form id="songform" role="tabpanel" aria-labelledby="tab-song" hidden>
+      <div class="box">
+        <input id="song" autocomplete="off" placeholder="Artist and title" aria-label="Name of a song">
+        <div class="row"><label class="file"><input id="file" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg">Choose or drop an mp3</label><button type="submit">Find it</button></div>
+      </div>
+      <p class="wrong" id="songwrong" role="alert"></p>
+      <p class="help">This adds a song to the mix. Your style, beat and chords stay until you remove them.</p>
+    </form>
+    <div id="mix">
+      <h3>What it's made from</h3>
+      <dl>
+        <div data-of="style"><dt>Style</dt><dd id="mixstyle"></dd><button type="button" class="soft" id="nostyle">Remove</button></div>
+        <div data-of="beat" hidden><dt>Beat</dt><dd><div id="beat" role="img"></div><p class="over"></p></dd><button type="button" class="soft" id="nobeat">Remove</button></div>
+        <div data-of="chords" hidden><dt>Chords</dt><dd><span id="mixchords"></span><p class="over"></p></dd><button type="button" class="soft" id="nochords">Remove</button></div>
+        <div data-of="words" hidden><dt>Lyrics</dt><dd><strong id="wordtitle"></strong><div id="lines"></div></dd><span class="stack"><button type="button" class="soft" id="nowords">Remove</button><button type="button" class="soft" id="another">Another song</button></span></div>
+        <div data-of="song" hidden><dt>Song</dt><dd><strong id="songname"></strong>
+          <fieldset id="use"><legend>Use its</legend>
+            <label><input type="radio" name="use" value="sound"> Sound, with new tunes</label>
+            <label><input type="radio" name="use" value="tune"> Tune, played in your style</label>
+          </fieldset>
+          <p id="heard"></p>
+          <div id="take"><span>Take over its</span> <button type="button" class="soft" data-take="tempo"></button><button type="button" class="soft" data-take="key"></button><button type="button" class="soft" data-take="style">style</button></div></dd><button type="button" class="soft" id="nosong">Remove</button></div>
+      </dl>
+    </div>
+  </section>
+  <section id="dials">
+    <h2>Feel</h2>
+    <label>Energy <output></output><input type="range" min="0" max="4" data-dial="energy" data-words="Very calm,Calm,As described,Lively,Intense"></label>
+    <label>Mood <output></output><input type="range" min="0" max="4" data-dial="mood" data-words="Dark,Wistful,As described,Warm,Bright"></label>
+    <label>Fullness <output></output><input type="range" min="0" max="4" data-dial="fullness" data-words="Solo,Small,As described,Rich,Huge"></label>
+    <label>Variation <output></output><input type="range" min="0" max="3" data-dial="wander" data-words="Steady,A little,More,A lot"></label>
+    <label>Tempo <output></output><input type="range" min="40" max="200" data-dial="bpm" data-unit=" BPM"></label>
+    <div id="taprow"><button type="button" class="soft" id="tap">Tap the beat</button> <button type="button" class="soft" id="half" aria-label="Half the tempo">½</button><button type="button" class="soft" id="double" aria-label="Double the tempo">2×</button></div>
+    <p class="help" id="taphint" role="status">Tap along at the speed you want</p>
+    <label>Key <select id="key"><option value="">Any key</option></select></label>
+    <p class="help" id="keyhelp"></p>
+    <label>Key changes <select id="modulate"><option value="0">Never</option><option value="1">Now and then</option><option value="2">Often</option></select></label>
+  </section>
+  <section id="played">
+    <div class="row"><h2>Played</h2><button type="button" class="soft" id="choose" hidden>Download a stretch</button></div>
+    <div id="range" hidden><p id="rangetext" role="status"></p><a id="getrange" class="press" download hidden>Download as one mp3</a> <button type="button" class="soft" id="everything">Everything</button> <button type="button" class="soft" id="lastten">Last 10 minutes</button> <button type="button" class="soft" id="stoprange">Close</button></div>
+    <ol id="list"></ol>
+    <p id="empty" class="help">What you hear shows up here. Keep a part to save it for good.</p>
+  </section>
+  <section id="supply">
+    <h2>Supply</h2>
+    <label>Make ahead <output></output><input type="range" min="0" max="8" data-set="ahead" data-steps="30,60,120,180,300,600,900,1200,1800"></label>
+    <label>Save what played <output></output><input type="range" min="0" max="8" data-set="save" data-steps="0,15,30,60,120,240,480,720,1440"></label>
+    <label>The music <select id="whole"><option value="0">flows on without end</option><option value="1">is whole songs that end</option></select></label>
+    <label><span id="partname">Length of each part</span> <output></output><input type="range" min="0" max="9" data-set="part" data-steps="20,40,60,90,120,150,180,240,300,360"></label>
+    <p class="help" id="wholehelp"></p>
+    <p class="help" id="disk"></p>
+  </section>
+</main>
+<script src="radio.js" type="module"></script>
+</body>
+</html>
