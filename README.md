@@ -163,3 +163,7 @@ curl -LsSf https://github.com/Dirvann/infinite-radio/releases/latest/download/in
 ## Credits
 
 [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) makes the music. The letters are [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (SIL Open Font License). Finding songs by name uses [yt-dlp](https://github.com/yt-dlp/yt-dlp). Only use songs you have the rights to.
+
+## Licence
+
+Infinite radio is free to use, change and share under the [MIT licence](LICENSE). The font keeps its own licence, in [static/bricolage-OFL.txt](static/bricolage-OFL.txt), and so do the programs and models that setup downloads.

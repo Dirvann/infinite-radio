@@ -1,5 +1,9 @@
 # Changes
 
+## Not released yet
+
+- Infinite radio now has a licence: MIT.
+
 ## 1.0.0 (2026-12-31)
 
 The first public version.
